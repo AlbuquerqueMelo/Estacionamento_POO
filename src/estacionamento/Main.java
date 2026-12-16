@@ -29,6 +29,8 @@ public class Main {
                 executar(opcao);
             } catch (EstacionamentoException e) {
                 System.out.println("Erro: " + e.getMessage());
+            } catch (NumberFormatException e) {
+               System.out.println("Erro: digite apenas números.");
             }
         } while (opcao != 0);
     }
