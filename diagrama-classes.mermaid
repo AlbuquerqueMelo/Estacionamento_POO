@@ -1,0 +1,54 @@
+classDiagram
+    class Tarifavel {
+        <<interface>>
+        +getFator() double
+        +calcularTarifa(long minutos) double
+    }
+    class Veiculo {
+        <<abstract>>
+        -String placa
+        -String modelo
+        -String proprietario
+        +getTipo() String
+    }
+    class Carro
+    class Moto
+    class Vaga {
+        -int numero
+        -Veiculo veiculo
+        -LocalDateTime entrada
+        +ocupar(Veiculo)
+        +liberar()
+        +isLivre() boolean
+    }
+    class Recibo {
+        <<record>>
+        String placa
+        long minutos
+        double valor
+    }
+    class Estacionamento {
+        -Map~String,Veiculo~ veiculos
+        -List~Vaga~ vagas
+        -List~Recibo~ recibos
+        +cadastrar(Veiculo)
+        +buscar(String) Veiculo
+        +excluir(String)
+        +registrarEntrada(String) Vaga
+        +registrarSaida(String, Long) Recibo
+        +faturamentoTotal() double
+    }
+    class EstacionamentoException {
+        <<exception>>
+    }
+    class Main
+
+    Tarifavel <|.. Veiculo
+    Veiculo <|-- Carro
+    Veiculo <|-- Moto
+    Vaga "0..1" --> "1" Veiculo
+    Estacionamento o-- Veiculo
+    Estacionamento o-- Vaga
+    Estacionamento o-- Recibo
+    Estacionamento ..> EstacionamentoException
+    Main --> Estacionamento
